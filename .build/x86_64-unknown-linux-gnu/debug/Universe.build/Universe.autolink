@@ -1,0 +1,15 @@
+-lswiftSwiftOnoneSupport
+-lswiftCore
+-lswift_Concurrency
+-lswift_StringProcessing
+-lswiftGlibc
+-lBlocksRuntime
+-ldispatch
+-lswiftDispatch
+-lFoundation
+-lFoundationEssentials
+-lFoundationInternationalization
+-lm
+-lpthread
+-lutil
+-ldl

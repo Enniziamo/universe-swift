@@ -1,0 +1,73 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "Universe-x86_64-unknown-linux-gnu-debug.exe": ["<Universe-x86_64-unknown-linux-gnu-debug.exe>"]
+  "Universe-x86_64-unknown-linux-gnu-debug.module": ["<Universe-x86_64-unknown-linux-gnu-debug.module>"]
+  "main": ["<Universe-x86_64-unknown-linux-gnu-debug.exe>","<Universe-x86_64-unknown-linux-gnu-debug.module>"]
+  "test": ["<Universe-x86_64-unknown-linux-gnu-debug.exe>","<Universe-x86_64-unknown-linux-gnu-debug.module>"]
+default: "main"
+nodes:
+  "/home/eniz/Projects/swift/universe/Sources/Universe/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Universe.swiftmodule.o":
+    tool: shell
+    inputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules/Universe.swiftmodule"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Universe.swiftmodule.o"]
+    description: "Wrapping AST for Universe for debugging"
+    args: ["/usr/libexec/swift/6.3.2/bin/swiftc","-modulewrap","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules/Universe.swiftmodule","-o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Universe.swiftmodule.o","-target","x86_64-unknown-linux-gnu"]
+
+  "/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/home/eniz/Projects/swift/universe/Sources/Universe/BigBang.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Chemistry.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Config.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Life.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Physics.swift","/home/eniz/Projects/swift/universe/Sources/Universe/RNG.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Simulation.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Stars.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Vec3.swift","/home/eniz/Projects/swift/universe/Sources/Universe/World.swift","/home/eniz/Projects/swift/universe/Sources/Universe/main.swift"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/sources"]
+    description: "Write auxiliary file /home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/sources"
+
+  "/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/BigBang.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Chemistry.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Config.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Life.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Physics.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/RNG.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Simulation.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Stars.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Universe.swiftmodule.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Vec3.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/World.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/main.swift.o"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.product/Objects.LinkFileList"
+
+  "/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/swift-version-1FF4E88C46A20560.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/usr/libexec/swift/6.3.2/bin/swiftc"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/swift-version-1FF4E88C46A20560.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/swift-version-1FF4E88C46A20560.txt"
+
+  "<Universe-x86_64-unknown-linux-gnu-debug.exe>":
+    tool: phony
+    inputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe"]
+    outputs: ["<Universe-x86_64-unknown-linux-gnu-debug.exe>"]
+
+  "<Universe-x86_64-unknown-linux-gnu-debug.module>":
+    tool: phony
+    inputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/BigBang.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Chemistry.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Config.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Life.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Physics.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/RNG.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Simulation.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Stars.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Vec3.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/World.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/main.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules/Universe.swiftmodule"]
+    outputs: ["<Universe-x86_64-unknown-linux-gnu-debug.module>"]
+
+  "C.Universe-x86_64-unknown-linux-gnu-debug.exe":
+    tool: shell
+    inputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/BigBang.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Chemistry.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Config.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Life.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Physics.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/RNG.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Simulation.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Stars.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Universe.swiftmodule.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Vec3.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/World.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/main.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.product/Objects.LinkFileList"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe"]
+    description: "Linking ./.build/x86_64-unknown-linux-gnu/debug/Universe"
+    args: ["/usr/libexec/swift/6.3.2/bin/swiftc","-L","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug","-o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe","-module-name","Universe","-emit-executable","-Xlinker","--defsym","-Xlinker","main=Universe_main","-Xlinker","-rpath=$ORIGIN","@/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.product/Objects.LinkFileList","-target","x86_64-unknown-linux-gnu","-g"]
+
+  "C.Universe-x86_64-unknown-linux-gnu-debug.module":
+    tool: shell
+    inputs: ["/home/eniz/Projects/swift/universe/Sources/Universe/BigBang.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Chemistry.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Config.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Life.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Physics.swift","/home/eniz/Projects/swift/universe/Sources/Universe/RNG.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Simulation.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Stars.swift","/home/eniz/Projects/swift/universe/Sources/Universe/Vec3.swift","/home/eniz/Projects/swift/universe/Sources/Universe/World.swift","/home/eniz/Projects/swift/universe/Sources/Universe/main.swift","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/swift-version-1FF4E88C46A20560.txt","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/sources"]
+    outputs: ["/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/BigBang.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Chemistry.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Config.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Life.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Physics.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/RNG.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Simulation.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Stars.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/Vec3.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/World.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/main.swift.o","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules/Universe.swiftmodule"]
+    description: "Compiling Swift Module 'Universe' (11 sources)"
+    args: ["/usr/libexec/swift/6.3.2/bin/swiftc","-module-name","Universe","-emit-dependencies","-emit-module","-emit-module-path","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules/Universe.swiftmodule","-output-file-map","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/output-file-map.json","-incremental","-c","@/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Universe.build/sources","-I","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/Modules","-target","x86_64-unknown-linux-gnu","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/index/store","-Onone","-enable-testing","-j4","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/home/eniz/Projects/swift/universe/.build/x86_64-unknown-linux-gnu/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","Universe_main","-color-diagnostics","-swift-version","5","-g","-Xcc","-fPIC","-Xcc","-g","-package-name","universe","-Xcc","-fno-omit-frame-pointer"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/home/eniz/Projects/swift/universe/Sources/Universe/","/home/eniz/Projects/swift/universe/Package.swift","/home/eniz/Projects/swift/universe/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+
